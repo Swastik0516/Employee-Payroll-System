@@ -1,0 +1,26 @@
+================================================================================
+                   Apex Global Technologies Ltd.
+                         OFFICIAL SALARY SLIP
+                           PAY PERIOD: 11/2026
+================================================================================
+ Slip Ref ID : PAY_202611_EMP106         | Payment Date : 2026-11-13
+ Employee ID : EMP106                    | Status       : PROCESSED_PAID
+ Name        : Ananya Roy                | Department   : Engineering
+ Designation : QA Intern                 |
+--------------------------------------------------------------------------------
+ EARNINGS & ALLOWANCES                | DEDUCTIONS & TAXES                    
+--------------------------------------------------------------------------------
+ Basic Salary             : INR   42000.00 | Provident Fund (PF)      : INR       0.00
+ House Rent Allow (HRA)   : INR       0.00 | Professional Tax         : INR     200.00
+ Dearness Allow (DA)      : INR       0.00 | Income Tax (TDS)         : INR     500.00
+ Travel Allow (TA)        : INR    1200.00 | Other Deductions         : INR     200.00
+ Medical Allowance        : INR     800.00 |
+ Other Allowances         : INR     400.00 |
+--------------------------------------------------------------------------------
+ TOTAL GROSS EARNINGS     : INR   44400.00 | TOTAL DEDUCTIONS         : INR     900.00
+================================================================================
+ >>> NET PAYABLE SALARY : INR   43500.00 <<<
+================================================================================
+ Note: This is an electronically generated salary slip and requires no signature.
+ Apex Global Technologies Ltd. - Human Resources & Payroll Dept.
+================================================================================

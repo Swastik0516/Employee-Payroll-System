@@ -1,0 +1,26 @@
+================================================================================
+                   Apex Global Technologies Ltd.
+                         OFFICIAL SALARY SLIP
+                           PAY PERIOD: 11/2026
+================================================================================
+ Slip Ref ID : PAY_202611_EMP103         | Payment Date : 2026-11-13
+ Employee ID : EMP103                    | Status       : PROCESSED_PAID
+ Name        : Amit Verma                | Department   : Finance
+ Designation : Senior Financial Analyst  |
+--------------------------------------------------------------------------------
+ EARNINGS & ALLOWANCES                | DEDUCTIONS & TAXES                    
+--------------------------------------------------------------------------------
+ Basic Salary             : INR   65000.00 | Provident Fund (PF)      : INR    7800.00
+ House Rent Allow (HRA)   : INR   26000.00 | Professional Tax         : INR     200.00
+ Dearness Allow (DA)      : INR   13000.00 | Income Tax (TDS)         : INR    5200.00
+ Travel Allow (TA)        : INR    3250.00 | Other Deductions         : INR     500.00
+ Medical Allowance        : INR    1500.00 |
+ Other Allowances         : INR    1000.00 |
+--------------------------------------------------------------------------------
+ TOTAL GROSS EARNINGS     : INR  109750.00 | TOTAL DEDUCTIONS         : INR   13700.00
+================================================================================
+ >>> NET PAYABLE SALARY : INR   96050.00 <<<
+================================================================================
+ Note: This is an electronically generated salary slip and requires no signature.
+ Apex Global Technologies Ltd. - Human Resources & Payroll Dept.
+================================================================================

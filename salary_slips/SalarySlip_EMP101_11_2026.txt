@@ -1,0 +1,26 @@
+================================================================================
+                   Apex Global Technologies Ltd.
+                         OFFICIAL SALARY SLIP
+                           PAY PERIOD: 11/2026
+================================================================================
+ Slip Ref ID : PAY_202611_EMP101         | Payment Date : 2026-11-13
+ Employee ID : EMP101                    | Status       : PROCESSED_PAID
+ Name        : Rajesh Sharma             | Department   : Engineering
+ Designation : Lead Architect            |
+--------------------------------------------------------------------------------
+ EARNINGS & ALLOWANCES                | DEDUCTIONS & TAXES                    
+--------------------------------------------------------------------------------
+ Basic Salary             : INR   75000.00 | Provident Fund (PF)      : INR    9000.00
+ House Rent Allow (HRA)   : INR   30000.00 | Professional Tax         : INR     200.00
+ Dearness Allow (DA)      : INR   15000.00 | Income Tax (TDS)         : INR    7500.00
+ Travel Allow (TA)        : INR    3750.00 | Other Deductions         : INR     500.00
+ Medical Allowance        : INR    1500.00 |
+ Other Allowances         : INR    1000.00 |
+--------------------------------------------------------------------------------
+ TOTAL GROSS EARNINGS     : INR  126250.00 | TOTAL DEDUCTIONS         : INR   17200.00
+================================================================================
+ >>> NET PAYABLE SALARY : INR  109050.00 <<<
+================================================================================
+ Note: This is an electronically generated salary slip and requires no signature.
+ Apex Global Technologies Ltd. - Human Resources & Payroll Dept.
+================================================================================
