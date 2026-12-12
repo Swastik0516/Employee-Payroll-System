@@ -163,6 +163,11 @@ public class PayrollService {
 
         // Commit newly generated records into primary collections and disk (Transaction commit)
         String monthKey = String.format("%04d-%02d", year, month);
+        List<PayrollRecord> committedRecords = new ArrayList<>(allPayrollRecordsMap.values());
+        committedRecords.addAll(newlyGenerated);
+        // Write the complete replacement before exposing the new period in memory.
+        fileDataManager.savePayrollRecords(committedRecords);
+
         for (PayrollRecord rec : newlyGenerated) {
             allPayrollRecordsMap.put(rec.getRecordId(), rec);
             monthlyPayrollHistoryMap.computeIfAbsent(monthKey, k -> new ArrayList<>()).add(rec);
@@ -174,9 +179,6 @@ public class PayrollService {
                 System.err.println("[Warning] Could not write salary slip file for " + rec.getEmployeeId() + ": " + e.getMessage());
             }
         }
-
-        // Save updated records to disk
-        fileDataManager.savePayrollRecords(allPayrollRecordsMap.values());
 
         // Log audit operation (LinkedList)
         String auditMsg = String.format("Generated payroll for period %02d/%04d: %d records processed. Total Net: INR %.2f",

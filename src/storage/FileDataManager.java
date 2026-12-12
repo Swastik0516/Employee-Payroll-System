@@ -4,6 +4,8 @@ import exceptions.InvalidEmployeeException;
 import exceptions.InvalidSalaryException;
 import model.*;
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.*;
 
 /**
@@ -16,19 +18,35 @@ import java.util.*;
  */
 public class FileDataManager {
 
-    private static final String DATA_DIR = "data";
-    private static final String EMPLOYEES_FILE = DATA_DIR + File.separator + "employees.csv";
-    private static final String PAYROLL_FILE = DATA_DIR + File.separator + "payroll_records.csv";
-    private static final String BACKUP_FILE = DATA_DIR + File.separator + "payroll_backup.dat";
+    private final File dataDirectory;
+    private final File employeesFile;
+    private final File payrollFile;
 
     public FileDataManager() {
+        this(new File("data"));
+    }
+
+    /** Allows isolated storage locations for tests and alternate deployments. */
+    public FileDataManager(File dataDirectory) {
+        this.dataDirectory = dataDirectory;
+        this.employeesFile = new File(dataDirectory, "employees.csv");
+        this.payrollFile = new File(dataDirectory, "payroll_records.csv");
         ensureDataDirectoryExists();
     }
 
     private void ensureDataDirectoryExists() {
-        File dir = new File(DATA_DIR);
+        File dir = dataDirectory;
         if (!dir.exists()) {
             dir.mkdirs();
+        }
+    }
+
+    private void replaceFile(File temporaryFile, File destination) throws IOException {
+        try {
+            Files.move(temporaryFile.toPath(), destination.toPath(),
+                    StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        } catch (IOException atomicMoveUnavailable) {
+            Files.move(temporaryFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
         }
     }
 
@@ -41,9 +59,10 @@ public class FileDataManager {
      */
     public synchronized void saveEmployees(Collection<Employee> employees) throws IOException {
         ensureDataDirectoryExists();
-        File file = new File(EMPLOYEES_FILE);
+        File file = employeesFile;
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) {
+        File tempFile = new File(dataDirectory, "employees.csv.tmp");
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile, false))) {
             // Write CSV Header
             writer.write("#TYPE,ID,Name,Age,Contact,Email,Department,Designation,JoiningDate,ExtraField,Basic,HRA,DA,TA,Med,Other,PF,PT,IT,OtherDed");
             writer.newLine();
@@ -54,6 +73,7 @@ public class FileDataManager {
             }
             writer.flush();
         }
+        replaceFile(tempFile, file);
     }
 
     /**
@@ -62,7 +82,7 @@ public class FileDataManager {
      */
     public List<Employee> loadEmployees() {
         ensureDataDirectoryExists();
-        File file = new File(EMPLOYEES_FILE);
+        File file = employeesFile;
         List<Employee> loaded = new ArrayList<>();
 
         if (!file.exists() || file.length() == 0) {
@@ -114,9 +134,10 @@ public class FileDataManager {
      */
     public synchronized void savePayrollRecords(Collection<PayrollRecord> records) throws IOException {
         ensureDataDirectoryExists();
-        File file = new File(PAYROLL_FILE);
+        File file = payrollFile;
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) {
+        File tempFile = new File(dataDirectory, "payroll_records.csv.tmp");
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile, false))) {
             writer.write("#RecordID,EmpID,Name,Department,Designation,Month,Year,Basic,HRA,DA,TA,Medical,OtherAll,Gross,PF,PT,IT,OtherDed,TotalDed,Net,PayDate,Status");
             writer.newLine();
 
@@ -126,6 +147,7 @@ public class FileDataManager {
             }
             writer.flush();
         }
+        replaceFile(tempFile, file);
     }
 
     /**
@@ -133,7 +155,7 @@ public class FileDataManager {
      */
     public List<PayrollRecord> loadPayrollRecords() {
         ensureDataDirectoryExists();
-        File file = new File(PAYROLL_FILE);
+        File file = payrollFile;
         List<PayrollRecord> records = new ArrayList<>();
 
         if (!file.exists()) {

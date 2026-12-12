@@ -155,6 +155,19 @@ $$\text{Net Salary} = \text{Gross Salary} - \text{Total Deductions}$$
         +-----------------------------------------------------------------------+
 ```
 
+### Data Flow
+
+```
+Menu input
+   -> InputValidator
+   -> EmployeeService / PayrollService
+   -> Employee and PayrollRecord models
+   -> FileDataManager
+   -> employees.csv / payroll_records.csv / salary slip TXT files
+   -> ReportService reads service data and builds Stream API summaries
+   -> Results return to the console
+```
+
 ---
 
 ## 7. Storage and File Persistence Schema
@@ -354,6 +367,8 @@ Binary snapshot file created via Java Object Serialization (`ObjectOutputStream`
 | **TC-08** | Stream API Top Earners | Query Top 5 Highest-Paid Employees | Returns sorted list of 5 employees ordered by net salary descending. | Passed |
 | **TC-09** | CSV Export & Import | Export roster to `exports/employees_export.csv` | Well-formed CSV created with header and all employee fields. | Passed |
 | **TC-10** | Binary Snapshot Backup & Restore | Create backup at `data/payroll_backup.dat` | Binary file created via `ObjectOutputStream`; restored successfully via `ObjectInputStream`. | Passed |
+
+The repeatable, dependency-free checks are implemented in `TestPayroll.java`. Run them from the project root after compiling the sources with `javac -d bin (Get-ChildItem -Path src -Filter *.java -Recurse | Select-Object -ExpandProperty FullName) TestPayroll.java`, then run `java -cp bin TestPayroll`. The harness uses a temporary data directory and removes generated salary slips when it finishes. The current run completed 16 checks, including sequential and producer-consumer payroll batches, duplicate-period rejection, CSV reload, CRUD operations, salary calculations, and a Stream API salary summary.
 
 ---
 

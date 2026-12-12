@@ -6,7 +6,7 @@ package exceptions;
  * Demonstrates:
  * - Module 3: Custom Exceptions, Checked Exception hierarchy
  */
-public class PayrollAlreadyProcessedException extends Exception {
+public class PayrollAlreadyProcessedException extends PayrollException {
 
     public PayrollAlreadyProcessedException(String message) {
         super(message);

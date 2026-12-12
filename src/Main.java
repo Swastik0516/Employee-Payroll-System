@@ -204,10 +204,11 @@ public class Main {
                 // Full-Time
                 System.out.print("Enter Monthly Basic Salary (INR): ");
                 double basic = Double.parseDouble(scanner.nextLine().trim());
-                InputValidator.validateNonNegativeSalary(basic, "Basic Salary");
+                InputValidator.validatePositiveSalary(basic, "Basic Salary");
 
                 System.out.print("Enter Annual Bonus Percentage (e.g., 10 for 10%): ");
                 double bonus = Double.parseDouble(scanner.nextLine().trim());
+                InputValidator.validateNonNegativeSalary(bonus, "Annual Bonus Percentage");
 
                 System.out.print("Automatically calculate standard allowances & deductions? (Y/N): ");
                 String auto = scanner.nextLine().trim().toUpperCase();
@@ -230,11 +231,11 @@ public class Main {
                 // Part-Time
                 System.out.print("Enter Hourly Rate (INR): ");
                 double hourlyRate = Double.parseDouble(scanner.nextLine().trim());
-                InputValidator.validateNonNegativeSalary(hourlyRate, "Hourly Rate");
+                InputValidator.validatePositiveSalary(hourlyRate, "Hourly Rate");
 
                 System.out.print("Enter Hours Worked Per Month: ");
                 int hours = Integer.parseInt(scanner.nextLine().trim());
-                if (hours < 0) hours = 0;
+                if (hours < 0) throw new InvalidSalaryException("Hours worked cannot be negative.");
 
                 double computedBasic = hourlyRate * hours;
                 System.out.printf("Computed Base Wages: INR %.2f\n", computedBasic);

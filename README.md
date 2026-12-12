@@ -138,6 +138,18 @@ Launch the interactive console system with:
 java -cp bin Main
 ```
 
+### Run Regression Checks
+
+The dependency-free `TestPayroll.java` harness exercises employee registration, duplicate detection, search, update/delete, salary validation and calculations, CSV reload, monthly payroll, duplicate-period protection, and service/report composition:
+
+```bash
+# Compile application and test harness
+javac -d bin (Get-ChildItem -Path src -Filter *.java -Recurse | Select-Object -ExpandProperty FullName) TestPayroll.java
+
+# Run the checks
+java -cp bin TestPayroll
+```
+
 ---
 
 ## 💻 Menu Navigation Overview
@@ -206,8 +218,8 @@ Enter your choice (1-9):
 ## 📖 Academic Documentation
 
 Detailed project documentation and college viva preparation materials are available in the `docs/` folder:
-- [docs/PROJECT_DOCUMENTATION.md](file:///c:/Users/swast/Desktop/JAVA%20Project/docs/PROJECT_DOCUMENTATION.md): Complete technical specifications, system architecture, class documentation, test cases, and problem statement.
-- [docs/VIVA_QUESTIONS_AND_ANSWERS.md](file:///c:/Users/swast/Desktop/JAVA%20Project/docs/VIVA_QUESTIONS_AND_ANSWERS.md): Complete viva question bank with model answers and code citations.
+- [docs/PROJECT_DOCUMENTATION.md](docs/PROJECT_DOCUMENTATION.md): Complete technical specifications, system architecture, class documentation, test cases, and problem statement.
+- [docs/VIVA_QUESTIONS_AND_ANSWERS.md](docs/VIVA_QUESTIONS_AND_ANSWERS.md): Complete viva question bank with model answers and code citations.
 
 ---
 

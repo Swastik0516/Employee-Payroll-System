@@ -90,15 +90,17 @@ public class EmployeeService {
         InputValidator.validateEmail(employee.getEmail());
         InputValidator.validateDate(employee.getJoiningDate());
 
-        // Add to all collections
+        List<Employee> updatedEmployees = new ArrayList<>(employeeList);
+        updatedEmployees.add(employee);
+        fileDataManager.saveEmployees(updatedEmployees);
+
+        // Add to all collections only after persistence succeeds
         employeeList.add(employee);
         employeeMap.put(id, employee);
         uniqueIdSet.add(id);
         sortedIdSet.add(id);
         departmentSet.add(employee.getDepartment());
 
-        // Persist to permanent storage
-        saveToDisk();
     }
 
     /**
@@ -122,6 +124,15 @@ public class EmployeeService {
         InputValidator.validateEmail(updated.getEmail());
         InputValidator.validateDate(updated.getJoiningDate());
 
+        List<Employee> updatedEmployees = new ArrayList<>(employeeList);
+        for (int i = 0; i < updatedEmployees.size(); i++) {
+            if (updatedEmployees.get(i).getEmployeeId().equalsIgnoreCase(id)) {
+                updatedEmployees.set(i, updated);
+                break;
+            }
+        }
+        fileDataManager.saveEmployees(updatedEmployees);
+
         // Update in List using ListIterator (Demonstrates Module 4: ListIterator)
         ListIterator<Employee> it = employeeList.listIterator();
         while (it.hasNext()) {
@@ -136,8 +147,6 @@ public class EmployeeService {
         employeeMap.put(id, updated);
         departmentSet.add(updated.getDepartment());
 
-        // Persist
-        saveToDisk();
         return true;
     }
 
@@ -151,6 +160,10 @@ public class EmployeeService {
         if (!employeeMap.containsKey(id)) {
             throw new InvalidEmployeeException("Cannot delete. Employee with ID '" + id + "' does not exist.");
         }
+
+        List<Employee> updatedEmployees = new ArrayList<>(employeeList);
+        updatedEmployees.removeIf(emp -> emp.getEmployeeId().equalsIgnoreCase(id));
+        fileDataManager.saveEmployees(updatedEmployees);
 
         // Remove using Iterator
         Iterator<Employee> it = employeeList.iterator();
@@ -173,8 +186,6 @@ public class EmployeeService {
             departmentSet.add(emp.getDepartment());
         }
 
-        // Persist
-        saveToDisk();
         return true;
     }
 

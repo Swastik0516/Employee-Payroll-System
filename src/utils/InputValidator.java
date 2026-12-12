@@ -94,8 +94,17 @@ public final class InputValidator {
      * Validates non-negative salary amount.
      */
     public static double validateNonNegativeSalary(double amount, String fieldName) throws InvalidSalaryException {
-        if (Double.isNaN(amount) || amount < 0) {
-            throw new InvalidSalaryException(fieldName + " cannot be negative or NaN.");
+        if (!Double.isFinite(amount) || amount < 0) {
+            throw new InvalidSalaryException(fieldName + " must be a finite, non-negative amount.");
+        }
+        return Math.round(amount * 100.0) / 100.0;
+    }
+
+    /** Validates a strictly positive basic salary. */
+    public static double validatePositiveSalary(double amount, String fieldName) throws InvalidSalaryException {
+        validateNonNegativeSalary(amount, fieldName);
+        if (amount <= 0) {
+            throw new InvalidSalaryException(fieldName + " must be greater than zero.");
         }
         return Math.round(amount * 100.0) / 100.0;
     }
